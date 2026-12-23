@@ -103,6 +103,23 @@ def model_data(repo: Path):
     }
 
 
+def check_published_weights(repo: Path) -> list[str]:
+    """Without the model file (it is not in git), compare with the weights InsightOS publishes."""
+    import csv
+
+    model = json.loads((ROOT / "src/data/model.json").read_text())
+    bg = json.loads((repo / "models" / "explain_background_v1.json").read_text())
+    with open(repo / "reports" / "odds_ratios.csv") as f:
+        coef = {r["feature"]: float(r["coefficient"]) for r in csv.DictReader(f)}
+    ok = (
+        model["intercept"] == bg["model_intercept"]
+        and [f["name"] for f in model["features"]] == bg["features"]
+        and [f["background"] for f in model["features"]] == bg["means"]
+        and {f["name"]: round(f["coef"], 4) for f in model["features"]} == coef
+    )
+    return [] if ok else ["src/data/model.json"]
+
+
 def customers(repo: Path, pipe, cutoff: str) -> dict:
     import pandas as pd
     from insightos.features import FEATURE_COLUMNS
@@ -133,12 +150,19 @@ def main():
     repo = args.insightos.resolve()
 
     site = site_data(repo)
-    pipe, model = model_data(repo)
-    out = {
-        "src/data/insightos.json": json.dumps(site, indent=2) + "\n",
-        "src/data/model.json": json.dumps(model, indent=2) + "\n",
-    }
-    if (repo / "data" / "processed" / "churn_snapshots.parquet").exists():
+    out = {"src/data/insightos.json": json.dumps(site, indent=2) + "\n"}
+    stale = []
+    pipe = None
+    if (repo / "models" / "churn_pipeline_v1.joblib").exists():
+        pipe, model = model_data(repo)
+        out["src/data/model.json"] = json.dumps(model, indent=2) + "\n"
+    elif args.check:
+        stale += check_published_weights(repo)
+        print("no model file in this checkout: compared the published weights instead")
+    else:
+        sys.exit("models/churn_pipeline_v1.joblib is missing: train it first (see the InsightOS README)")
+
+    if pipe is not None and (repo / "data" / "processed" / "churn_snapshots.parquet").exists():
         data = customers(repo, pipe, site["model"]["testCutoff"])
         assert len(data["id"]) == site["model"]["testCustomers"]
         out["public/data/customers.json"] = json.dumps(data, separators=(",", ":")) + "\n"
@@ -147,7 +171,6 @@ def main():
     else:
         print("skipped public/data/customers.json: no built data in this checkout")
 
-    stale = []
     for name, text in out.items():
         path = ROOT / name
         if args.check:

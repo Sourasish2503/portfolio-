@@ -30,5 +30,4 @@ jobs:
         with: { repository: Sourasish2503/InsightOS, path: insightos }
       - uses: actions/setup-python@v5
         with: { python-version: "3.13" }
-      - run: pip install scikit-learn==1.9.1 pandas joblib pyarrow
       - run: python scripts/export_data.py insightos --check
