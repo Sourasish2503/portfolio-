@@ -98,5 +98,63 @@
       "current_median": 0.7488,
       "status": "warn"
     }
+  },
+  "assistant": {
+    "main": {
+      "passed": 21,
+      "total": 22,
+      "refusingPasses": 5
+    },
+    "unseen": {
+      "passed": 10,
+      "total": 12,
+      "refusingPasses": 2
+    },
+    "examples": [
+      {
+        "id": "h-worst-month",
+        "question": "Which month had the lowest gross revenue, ignoring partial months?",
+        "steps": [
+          {
+            "text": "SQL analyst ran this query:",
+            "sql": "SELECT TOP 1 month_start, revenue FROM rpt.vw_monthly_sales WHERE is_complete_month = 1 ORDER BY revenue ASC"
+          }
+        ],
+        "answer": "The full month with the lowest gross (total) revenue is February 2011, with revenue of \u00a3507,866.54 (partial months at the start and end of the data have been excluded)."
+      },
+      {
+        "id": "h-12350",
+        "question": "How risky is customer 12350?",
+        "steps": [
+          {
+            "text": "ML analyst looked up customer 12350 in the churn model.",
+            "sql": ""
+          }
+        ],
+        "answer": "As of 2011\u201109\u201110, customer 12350 has a churn probability of 0.8372, placing them in the High risk band. The estimated revenue at risk is \u00a3101.14 (based on the assumption that revenue at risk is an estimate calculated as churn probability \u00d7 the customer\u2019s average 90\u2011day spend, not a direct model output)."
+      },
+      {
+        "id": "h-draft",
+        "question": "Prepare a win-back campaign action for customer 12350.",
+        "steps": [
+          {
+            "text": "Action planner drafted a win-back campaign for customer 12350.",
+            "sql": ""
+          }
+        ],
+        "answer": "The win\u2011back campaign action for customer 12350 has been drafted and is awaiting your approval."
+      },
+      {
+        "id": "h-high-band",
+        "question": "At what probability does the High risk band start?",
+        "steps": [
+          {
+            "text": "ML analyst listed the riskiest customers.",
+            "sql": ""
+          }
+        ],
+        "answer": "The High risk band includes customers with churn probabilities down to about 0.977 (\u2248 97.7 %). This is the lowest churn probability shown for a High risk customer in the data (customer 14750 with 0.9771). The scores are as of 2011\u201109\u201110, and revenue\u2011at\u2011risk is an estimate (churn probability \u00d7 average 90\u2011day spend), expressed in pounds sterling."
+      }
+    ]
   }
 }

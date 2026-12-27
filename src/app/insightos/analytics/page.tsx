@@ -75,6 +75,7 @@ export default function Analytics() {
           <li><a href="https://github.com/Sourasish2503/InsightOS/tree/main/sql">SQL scripts</a></li>
           <li><a href={file("docs/module3-sql-powerbi.md")}>Design notes and check results</a></li>
           <li><Link href="/insightos/intelligence">Intelligence engine</Link></li>
+          <li><Link href="/insightos/assistant">Assistant</Link></li>
         </ul>
       </Section>
     </>

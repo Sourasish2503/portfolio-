@@ -10,8 +10,8 @@ export default function Projects() {
     <>
       <PageHead title="Projects" />
       <Section title="InsightOS">
-        <p>An analytics and churn platform for an online shop, from a million raw sales rows to SQL Server, a tested model and an API.</p>
-        <p className="tools">Python, scikit-learn, SQL Server, FastAPI, Docker, MLflow</p>
+        <p>An analytics and churn platform for an online shop, from a million raw sales rows to SQL Server, a tested model, an API and an assistant.</p>
+        <p className="tools">Python, scikit-learn, SQL Server, FastAPI, Docker, MLflow, LangGraph</p>
         <p className="next"><Link href="/insightos">Read the case study</Link> <a href={REPO}>Code on GitHub</a></p>
       </Section>
       <Section title="Droplet video analysis">

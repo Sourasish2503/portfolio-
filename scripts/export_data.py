@@ -15,6 +15,7 @@ cannot leave old numbers behind.
 """
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -28,6 +29,7 @@ def site_data(repo: Path) -> dict:
     metrics = json.loads((repo / "models" / "metrics_v1.json").read_text())
     clean, seg = report("cleaning_report"), report("segments_report")
     fc, drift, totals = report("forecast_report"), report("drift_report"), report("control_totals")
+    assistant = repo / "reports" / "assistant_results.json"
     pick = ("precision", "recall", "roc_auc", "pr_auc")
     return {
         "cleaning": clean,
@@ -63,6 +65,48 @@ def site_data(repo: Path) -> dict:
             "recency": drift["current"]["features"]["recency_days"],
             "scores": drift["current"]["scores"],
         },
+        **({"assistant": assistant_data(json.loads(assistant.read_text()))} if assistant.exists() else {}),
+    }
+
+
+EXAMPLES = ("h-worst-month", "h-12350", "h-draft", "h-high-band")
+AGENTS = {"sql_analyst": "SQL analyst", "ml_analyst": "ML analyst",
+          "context_analyst": "Context analyst", "action_planner": "Action planner"}
+
+
+def assistant_data(results: dict) -> dict:
+    """Scores, and a few recorded answers word for word (without ** marks and special spaces)."""
+    def step(tool: dict) -> dict:
+        who, args = AGENTS[tool["agent"]], tool["args"]
+        if tool["tool"] == "run_sql":
+            return {"text": f"{who} ran this query:", "sql": args["query"]}
+        if tool["tool"] == "customer_risk":
+            return {"text": f"{who} looked up customer {args['customer_id']} in the churn model.", "sql": ""}
+        if tool["tool"] == "top_risk_customers":
+            return {"text": f"{who} listed the riskiest customers.", "sql": ""}
+        if tool["tool"] == "propose_actions":
+            a = args["actions"][0]
+            return {"text": f"{who} drafted a {a['action_type'].replace('_', '-', 1).replace('_', ' ')} "
+                            f"for customer {a['customer_id']}.", "sql": ""}
+        return {"text": f"{who} searched the project notes.", "sql": ""}
+
+    def steps(tools: list) -> list:
+        out = []
+        for s in map(step, tools):  # the same call repeated is one step to a reader
+            if s not in out:
+                out.append(s)
+        return out
+
+    by_id = {r["id"]: r for r in results["held_out"]["results"]}
+    score = lambda r: {"passed": r["passed"], "total": r["total"], "refusingPasses": r["always_refusing_would_pass"]}
+    return {
+        "main": score(results["main"]),
+        "unseen": score(results["held_out"]),
+        "examples": [
+            {"id": i, "question": by_id[i]["question"], "steps": steps(by_id[i]["tools"]),
+             "answer": re.sub(r"[\u00a0\u202f]", " ", by_id[i]["answer"].replace("**", ""))}
+            for i in EXAMPLES
+        ],
     }
 
 
@@ -150,6 +194,9 @@ def main():
     repo = args.insightos.resolve()
 
     site = site_data(repo)
+    if args.check and "assistant" not in site:
+        site["assistant"] = json.loads((ROOT / "src/data/insightos.json").read_text())["assistant"]
+        print("skipped the assistant's results: not in this checkout")
     out = {"src/data/insightos.json": json.dumps(site, indent=2) + "\n"}
     stale = []
     pipe = None

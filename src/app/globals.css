@@ -115,6 +115,7 @@ th { text-align: left; font-weight: 400; }
 thead th { color: var(--quiet); font-size: 0.9375rem; vertical-align: bottom; }
 th, td { padding: 0.65rem 0; border-bottom: 1px solid var(--line); }
 td, thead th:not(:first-child) { text-align: right; padding-left: 1.25rem; }
+td { white-space: nowrap; }
 tfoot th, tfoot td { font-weight: 620; }
 
 /* Bars */
@@ -190,6 +191,12 @@ details > .slider + .slider, details > .check { margin-top: 0.85rem; }
   .demo-body { grid-template-columns: minmax(0, 1fr) 20rem; }
 }
 .after-demo { max-width: 44rem; margin-top: 1rem; font-size: 0.9375rem; color: var(--quiet); }
+
+/* Recorded assistant answers */
+.recorded .examples { margin-bottom: 1.5rem; }
+.asked { margin-bottom: 1.25rem; font-size: 1.25rem; font-weight: 620; line-height: 1.35; }
+.recorded .answer { color: var(--ink); }
+.recorded pre { margin: 0.4rem 0 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 0.875rem; line-height: 1.5; color: var(--ink); }
 
 /* Contact */
 footer { margin-top: var(--gap); padding: 2.5rem 0 4rem; border-top: 1px solid var(--line); }
