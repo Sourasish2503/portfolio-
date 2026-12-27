@@ -6,7 +6,7 @@ import { data, file, REPO } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "InsightOS",
-  description: "Case study: an e-commerce analytics and churn platform, from raw sales rows to a tested prediction API.",
+  description: "Case study: an e-commerce analytics and churn platform, from raw sales rows to a tested prediction API and an assistant.",
 };
 
 export default function InsightOS() {
@@ -14,7 +14,7 @@ export default function InsightOS() {
   return (
     <>
       <PageHead title="InsightOS">
-        <p>An analytics and churn platform for an online shop. It goes from raw sales rows to a warehouse, a model and an API, with tests at each step.</p>
+        <p>An analytics and churn platform for an online shop. It goes from raw sales rows to a warehouse, a model, an API and an assistant, with tests at each step.</p>
         <p><a href={REPO}>Code on GitHub</a></p>
       </PageHead>
 
@@ -45,10 +45,12 @@ export default function InsightOS() {
           <li><strong>Store</strong> SQL Server holds a star schema. {controlTotals.count} totals must match Python or the load fails.</li>
           <li><strong>Predict</strong> A churn model, customer segments and a revenue forecast.</li>
           <li><strong>Serve</strong> An API returns the risk and the reasons. Drift checks compare new customers with old ones.</li>
+          <li><strong>Ask</strong> An assistant answers questions from all of this, and drafts actions for a person to approve.</li>
         </ol>
         <ul className="rows">
           <li><Link href="/insightos/intelligence"><strong>Intelligence engine</strong><span>Churn model, segments, forecast, drift</span></Link></li>
           <li><Link href="/insightos/analytics"><strong>Analytics engine</strong><span>SQL Server design, checks, findings</span></Link></li>
+          <li><Link href="/insightos/assistant"><strong>Assistant</strong><span>LangGraph agents, safeguards, recorded answers</span></Link></li>
         </ul>
       </Section>
 
@@ -83,8 +85,7 @@ export default function InsightOS() {
 
       <Section title="Status">
         <dl className="status">
-          <dt>Finished</dt><dd>Cleaning, churn model, segments, forecast, SQL Server, API, drift checks</dd>
-          <dt>In testing</dt><dd>An assistant that answers questions about the data, built with LangGraph</dd>
+          <dt>Finished</dt><dd>Cleaning, churn model, segments, forecast, SQL Server, API, drift checks, assistant</dd>
           <dt>Next</dt><dd>Power BI dashboard, then putting the API online</dd>
         </dl>
         <p>

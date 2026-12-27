@@ -24,7 +24,8 @@ export default function Home() {
       <Section title="InsightOS">
         <p>
           The churn model is one part of InsightOS, my main project. It takes a million rows of shop
-          sales, cleans them, loads them into SQL Server, and predicts who will leave and why.
+          sales, cleans them, loads them into SQL Server, and predicts who will leave and why. An assistant answers questions
+          about the results.
         </p>
         <Results />
         <p>

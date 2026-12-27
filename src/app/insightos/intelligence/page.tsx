@@ -81,6 +81,7 @@ export default function Intelligence() {
           <li><a href={file("docs/module2-ml-engine.md")}>How the models were chosen</a></li>
           <li><a href={file("docs/module5-drift.md")}>Drift checks</a></li>
           <li><Link href="/insightos/analytics">Analytics engine</Link></li>
+          <li><Link href="/insightos/assistant">Assistant</Link></li>
         </ul>
       </Section>
     </>

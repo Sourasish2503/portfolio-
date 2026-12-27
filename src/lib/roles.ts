@@ -12,7 +12,7 @@ export type Role = {
   notYet: string;
 };
 
-const { model, segments, controlTotals, cleaning, forecast, drift } = data;
+const { model, segments, controlTotals, cleaning, forecast, drift, assistant } = data;
 const seg = (n: string) => segments.find((s) => s.name === n)!;
 const champions = seg("Champions");
 const hibernating = seg("Hibernating");
@@ -113,9 +113,17 @@ export const roles: Role[] = [
   {
     slug: "ml-ai-engineer",
     title: "ML or AI engineer",
-    summary: "Prediction API, Docker, drift monitoring, tests",
+    summary: "LangGraph assistant, prediction API, Docker, drift",
     question: "What does it take to turn a trained model into something other software can rely on?",
     points: [
+      {
+        title: "Agents that can't write on their own",
+        text: "A LangGraph assistant answers questions through a read-only SQL guard and the churn model. Saving an action is a separate step that waits for a person.",
+      },
+      {
+        title: "Tested on questions it hadn't seen",
+        text: `It passed ${assistant.unseen.passed} of ${assistant.unseen.total} unseen questions, and ${assistant.main.passed} of ${assistant.main.total} that were also used while fixing it.`,
+      },
       {
         title: "Refuses to give silent wrong answers",
         text: "The API won't start if a file is missing or the library version differs from the one that trained the model.",
@@ -134,11 +142,12 @@ export const roles: Role[] = [
       },
     ],
     links: [
+      { label: "Assistant: design notes and results", href: file("docs/module6-assistant.md") },
       { label: "API code", href: "https://github.com/Sourasish2503/InsightOS/tree/main/src/insightos/api" },
       { label: "API design notes", href: file("docs/module4-api.md") },
       { label: "Drift monitoring", href: file("docs/module5-drift.md") },
     ],
     notYet:
-      "The API runs in Docker but isn't deployed to a cloud service. It has no authentication, load tests or automatic retraining. An AI assistant built with LangGraph is still in testing.",
+      "The API runs in Docker but isn't deployed to a cloud service, and neither is the assistant. There is no authentication, load testing or automatic retraining.",
   },
 ];
