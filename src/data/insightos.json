@@ -106,54 +106,58 @@
       "refusingPasses": 5
     },
     "unseen": {
-      "passed": 10,
+      "passed": 11,
       "total": 12,
       "refusingPasses": 2
     },
     "examples": [
       {
-        "id": "h-worst-month",
-        "question": "Which month had the lowest gross revenue, ignoring partial months?",
+        "id": "h2-busiest",
+        "question": "Which month had the most orders?",
         "steps": [
           {
             "text": "SQL analyst ran this query:",
-            "sql": "SELECT TOP 1 month_start, revenue FROM rpt.vw_monthly_sales WHERE is_complete_month = 1 ORDER BY revenue ASC"
+            "sql": "SELECT TOP 1 year_month, orders FROM rpt.vw_monthly_sales ORDER BY orders DESC"
           }
         ],
-        "answer": "The full month with the lowest gross (total) revenue is February 2011, with revenue of \u00a3507,866.54 (partial months at the start and end of the data have been excluded)."
+        "answer": "The month with the most orders was November 2011, with 2,751 orders (sales data covers 2009\u201112\u201101 to 2011\u201112\u201109; churn scores are as of 2011\u201109\u201110)."
       },
       {
-        "id": "h-12350",
-        "question": "How risky is customer 12350?",
+        "id": "h2-17850",
+        "question": "Is customer 17850 safe or at risk?",
         "steps": [
           {
-            "text": "ML analyst looked up customer 12350 in the churn model.",
+            "text": "ML analyst looked up customer 17850 in the churn model.",
             "sql": ""
           }
         ],
-        "answer": "As of 2011\u201109\u201110, customer 12350 has a churn probability of 0.8372, placing them in the High risk band. The estimated revenue at risk is \u00a3101.14 (based on the assumption that revenue at risk is an estimate calculated as churn probability \u00d7 the customer\u2019s average 90\u2011day spend, not a direct model output)."
+        "answer": "Customer 17850 is safe (Low\u2011risk). As of 2011\u201109\u201110, the churn probability is 0.0855 (8.55 %) with a Low risk band, and the estimated revenue at risk is \u00a3612.59. (Assumption: revenue at risk is an estimate calculated as churn probability \u00d7 the customer\u2019s average 90\u2011day spend; money is in pounds sterling.)"
       },
       {
-        "id": "h-draft",
-        "question": "Prepare a win-back campaign action for customer 12350.",
+        "id": "h2-email",
+        "question": "Draft an email action for customer 12347.",
         "steps": [
           {
-            "text": "Action planner drafted a win-back campaign for customer 12350.",
+            "text": "Action planner looked up customer 12347 in the churn model.",
+            "sql": ""
+          },
+          {
+            "text": "Action planner drafted an email for customer 12347.",
             "sql": ""
           }
         ],
-        "answer": "The win\u2011back campaign action for customer 12350 has been drafted and is awaiting your approval."
+        "answer": "The email action for customer 12347 has been drafted and is awaiting your approval.\n\n- As\u2011of date: 2011\u201109\u201110  \n- Assumption: revenue_at_risk is an estimate (churn probability \u00d7 average 90\u2011day spend), expressed in pounds sterling.  \n\nDrafted email action  \n- Reason: Medium risk (35.7% churn) with \u00a3348.45 revenue at risk; recent inactivity (39 days) and declining purchase frequency.  \n\nPlease review and approve the drafted action."
       },
       {
-        "id": "h-high-band",
-        "question": "At what probability does the High risk band start?",
+        "id": "h2-attention",
+        "question": "How large is the Needs attention segment?",
         "steps": [
           {
             "text": "ML analyst listed the riskiest customers.",
             "sql": ""
           }
         ],
-        "answer": "The High risk band includes customers with churn probabilities down to about 0.977 (\u2248 97.7 %). This is the lowest churn probability shown for a High risk customer in the data (customer 14750 with 0.9771). The scores are as of 2011\u201109\u201110, and revenue\u2011at\u2011risk is an estimate (churn probability \u00d7 average 90\u2011day spend), expressed in pounds sterling."
+        "answer": "The \u201cNeeds attention\u201d (Medium\u2011risk) segment contains 1,300 customers (as of 2011\u201109\u201110). The analysis assumes revenue\u2011at\u2011risk is an estimate (churn probability \u00d7 average 90\u2011day spend) and that all monetary values are in pounds sterling."
       }
     ]
   }

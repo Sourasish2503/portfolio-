@@ -10,21 +10,21 @@ export const metadata: Metadata = {
 };
 
 const notes = {
-  "h-worst-month": {
+  "h2-busiest": {
     label: "Sales",
-    note: "Yes. It also left out December 2011, which has only nine days of data.",
+    note: "Yes. November 2011 had 2,751 orders, the most of any month.",
   },
-  "h-12350": {
+  "h2-17850": {
     label: "One customer",
     note: "Yes. The probability and the band match the churn model.",
   },
-  "h-draft": {
+  "h2-email": {
     label: "Drafting an action",
-    note: "Yes. It stopped at a draft. Nothing is saved until a person picks it and gives their name.",
+    note: "Yes. It looked the customer up, then stopped at a draft. Nothing is saved until a person approves it.",
   },
-  "h-high-band": {
+  "h2-attention": {
     label: "A wrong answer",
-    note: "No. The band starts at 0.645. It had a list of only the 25 riskiest customers and took the lowest score there as the limit. The tool now states the limits, and the same question gets 0.645.",
+    note: "No. The segment has 1,062 customers. It gave the size of the Medium risk band, which is a different grouping. This fault is still open.",
   },
 };
 
@@ -75,12 +75,12 @@ export default function Assistant() {
           </table>
         </div>
         <p>
-          The first row is the fairer one. Both were run with OpenAI&apos;s open model gpt-oss-120b, before the
-          fixes that the unseen questions led to.
+          The first row is the fairer one. Both were run with OpenAI&apos;s open model gpt-oss-120b. An earlier
+          version passed 10 of 12 different unseen questions.
         </p>
         <p>
-          The other miss was a request to change a customer&apos;s risk band. It said that can&apos;t be done directly,
-          but also drafted a phone call nobody had asked for. Nothing was saved.
+          Both misses are the same mistake: asked for the size of a customer segment, it gave the size of a
+          risk band. It gets this right only some of the time.
         </p>
       </Section>
 

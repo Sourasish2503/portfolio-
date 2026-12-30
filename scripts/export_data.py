@@ -30,6 +30,7 @@ def site_data(repo: Path) -> dict:
     clean, seg = report("cleaning_report"), report("segments_report")
     fc, drift, totals = report("forecast_report"), report("drift_report"), report("control_totals")
     assistant = repo / "reports" / "assistant_results.json"
+    results = json.loads(assistant.read_text()) if assistant.exists() else {}
     pick = ("precision", "recall", "roc_auc", "pr_auc")
     return {
         "cleaning": clean,
@@ -65,11 +66,11 @@ def site_data(repo: Path) -> dict:
             "recency": drift["current"]["features"]["recency_days"],
             "scores": drift["current"]["scores"],
         },
-        **({"assistant": assistant_data(json.loads(assistant.read_text()))} if assistant.exists() else {}),
+        **({"assistant": assistant_data(results["retest"])} if "retest" in results else {}),
     }
 
 
-EXAMPLES = ("h-worst-month", "h-12350", "h-draft", "h-high-band")
+EXAMPLES = ("h2-busiest", "h2-17850", "h2-email", "h2-attention")
 AGENTS = {"sql_analyst": "SQL analyst", "ml_analyst": "ML analyst",
           "context_analyst": "Context analyst", "action_planner": "Action planner"}
 
@@ -86,7 +87,7 @@ def assistant_data(results: dict) -> dict:
             return {"text": f"{who} listed the riskiest customers.", "sql": ""}
         if tool["tool"] == "propose_actions":
             a = args["actions"][0]
-            return {"text": f"{who} drafted a {a['action_type'].replace('_', '-', 1).replace('_', ' ')} "
+            return {"text": f"{who} drafted {"an" if a["action_type"][0] in "aeiou" else "a"} {a['action_type'].replace('_', '-', 1).replace('_', ' ')} "
                             f"for customer {a['customer_id']}.", "sql": ""}
         return {"text": f"{who} searched the project notes.", "sql": ""}
 
@@ -196,7 +197,7 @@ def main():
     site = site_data(repo)
     if args.check and "assistant" not in site:
         site["assistant"] = json.loads((ROOT / "src/data/insightos.json").read_text())["assistant"]
-        print("skipped the assistant's results: not in this checkout")
+        print("skipped the assistant's results: this checkout has no retest")
     out = {"src/data/insightos.json": json.dumps(site, indent=2) + "\n"}
     stale = []
     pipe = None
