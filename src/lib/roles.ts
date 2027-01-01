@@ -12,7 +12,7 @@ export type Role = {
   notYet: string;
 };
 
-const { model, segments, controlTotals, cleaning, forecast, drift, assistant } = data;
+const { model, segments, controlTotals, cleaning, forecast, drift, assistant, powerBi } = data;
 const seg = (n: string) => segments.find((s) => s.name === n)!;
 const champions = seg("Champions");
 const hibernating = seg("Hibernating");
@@ -21,7 +21,7 @@ export const roles: Role[] = [
   {
     slug: "data-analyst",
     title: "Data analyst",
-    summary: "SQL, a star schema, customer segments and findings",
+    summary: "SQL, a Power BI report, customer segments and findings",
     question: "What is an online shop earning, from whom, and which customers are going quiet?",
     points: [
       {
@@ -34,20 +34,25 @@ export const roles: Role[] = [
       },
       {
         title: "A fall that wasn't real",
-        text: "December 2011 has nine days of data. Set against a full December it looks like a 20.8% drop, so growth is left blank for that month.",
+        text: "December 2011 has nine days of data. Set against a full December it looks like a 20.8% drop, so SQL leaves its growth blank, and Power BI compares the same nine days of each year.",
       },
       {
         title: "Totals that agree",
-        text: `Python and SQL Server match on all ${controlTotals.count} control totals, including £${(controlTotals.revenue / 1e6).toFixed(1)} million of revenue.`,
+        text: `Python and SQL Server match on all ${controlTotals.count} control totals, including £${(controlTotals.revenue / 1e6).toFixed(1)} million of revenue. Power BI matches SQL Server on the ${powerBi.totalsChecked} it checks.`,
+      },
+      {
+        title: "A report to explore",
+        text: "Four Power BI pages cover sales trends, top products and markets, customers at risk of leaving, and a check that the totals are right.",
       },
     ],
     links: [
+      { label: "Power BI report: the four pages", href: "/insightos/analytics#power-bi" },
       { label: "SQL views: window functions, growth, ranking", href: file("sql/06_views.sql") },
       { label: "Star schema", href: file("sql/04_core_tables.sql") },
-      { label: "Power BI measures (written, not yet run)", href: file("docs/powerbi/measures.md") },
+      { label: "DAX measures", href: file("docs/powerbi/measures.md") },
     ],
     notYet:
-      "The Power BI dashboard isn't built yet. The data has no costs or marketing spend, so there are no margin or campaign results.",
+      "The data has no costs or marketing spend, so there are no margin or campaign results.",
   },
   {
     slug: "data-scientist",

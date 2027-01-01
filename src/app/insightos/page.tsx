@@ -14,7 +14,7 @@ export default function InsightOS() {
   return (
     <>
       <PageHead title="InsightOS">
-        <p>An analytics and churn platform for an online shop. It goes from raw sales rows to a warehouse, a model, an API and an assistant, with tests at each step.</p>
+        <p>An analytics and churn platform for an online shop. It goes from raw sales rows to a warehouse, a model, a Power BI report, an API and an assistant, with checks at each step.</p>
         <p><a href={REPO}>Code on GitHub</a></p>
       </PageHead>
 
@@ -49,7 +49,7 @@ export default function InsightOS() {
         </ol>
         <ul className="rows">
           <li><Link href="/insightos/intelligence"><strong>Intelligence engine</strong><span>Churn model, segments, forecast, drift</span></Link></li>
-          <li><Link href="/insightos/analytics"><strong>Analytics engine</strong><span>SQL Server design, checks, findings</span></Link></li>
+          <li><Link href="/insightos/analytics"><strong>Analytics engine</strong><span>SQL Server design, Power BI report, findings</span></Link></li>
           <li><Link href="/insightos/assistant"><strong>Assistant</strong><span>LangGraph agents, safeguards, recorded answers</span></Link></li>
         </ul>
       </Section>
@@ -85,8 +85,8 @@ export default function InsightOS() {
 
       <Section title="Status">
         <dl className="status">
-          <dt>Finished</dt><dd>Cleaning, churn model, segments, forecast, SQL Server, API, drift checks, assistant</dd>
-          <dt>Next</dt><dd>Power BI dashboard, then putting the API online</dd>
+          <dt>Finished</dt><dd>Cleaning, churn model, segments, forecast, SQL Server, Power BI report, API, drift checks, assistant</dd>
+          <dt>Next</dt><dd>Putting the API online</dd>
         </dl>
         <p>
           I built it with AI coding tools, one module at a time, reviewing and merging each as a pull
