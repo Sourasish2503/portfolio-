@@ -195,7 +195,7 @@ details > .slider + .slider, details > .check { margin-top: 0.85rem; }
 /* Recorded assistant answers */
 .recorded .examples { margin-bottom: 1.5rem; }
 .asked { margin-bottom: 1.25rem; font-size: 1.25rem; font-weight: 620; line-height: 1.35; }
-.recorded .answer { color: var(--ink); }
+.recorded .answer { color: var(--ink); white-space: pre-line; }
 .recorded pre { margin: 0.4rem 0 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 0.875rem; line-height: 1.5; color: var(--ink); }
 
 /* Contact */
