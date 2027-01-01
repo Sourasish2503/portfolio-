@@ -33,7 +33,8 @@ figures with the current InsightOS reports.
 | Colours, type, spacing | `src/app/globals.css` |
 | The churn model demo | `src/components/ChurnDemo.tsx`, `src/lib/churn.ts` |
 
-Don't edit `src/data/` or `public/data/` by hand. After retraining InsightOS, run:
+Don't edit `src/data/`, `public/data/` or `public/power-bi/` by hand. After retraining InsightOS or
+replacing its Power BI screenshots, run:
 
 ```bash
 python scripts/export_data.py ../InsightOS

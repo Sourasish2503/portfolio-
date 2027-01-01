@@ -198,6 +198,14 @@ details > .slider + .slider, details > .check { margin-top: 0.85rem; }
 .recorded .answer { color: var(--ink); white-space: pre-line; }
 .recorded pre { margin: 0.4rem 0 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 0.875rem; line-height: 1.5; color: var(--ink); }
 
+/* Power BI pages */
+.section-body .shots { display: grid; gap: 2rem; list-style: none; padding: 0; }
+.section-body .shots li + li { margin-top: 0; }
+.shots a { display: block; }
+.shots img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; }
+.shots figcaption { margin-top: 0.6rem; color: var(--quiet); }
+.shots strong { display: block; color: var(--ink); }
+
 /* Contact */
 footer { margin-top: var(--gap); padding: 2.5rem 0 4rem; border-top: 1px solid var(--line); }
 .email { display: inline-block; margin: 0.75rem 0; font-size: clamp(1.25rem, 3.4vw, 2rem); font-weight: 620; font-stretch: 112%; letter-spacing: -0.015em; overflow-wrap: anywhere; }

@@ -9,6 +9,7 @@ Writes:
   public/data/customers.json  the 5,256 test customers for the chart, with the
                               Python model's probability for each (needs the built
                               data in data/processed; skipped by --check if absent)
+  public/power-bi/*.png       the Power BI report's screenshots, copied as they are
 
 No figure on the site is typed by hand from a report, so a retrained model
 cannot leave old numbers behind.
@@ -35,6 +36,11 @@ def site_data(repo: Path) -> dict:
     return {
         "cleaning": clean,
         "controlTotals": {"count": len(totals), "revenue": float(totals["sales_revenue"])},
+        "powerBi": {
+            "totalsChecked": power_bi_totals(repo, totals),
+            "orders": int(totals["sales_invoices"]),
+            "highRisk": int(totals["prediction_high_risk"]),
+        },
         "model": {
             "threshold": metrics["threshold"],
             "mediumMin": metrics["risk_bands"]["medium_min"],
@@ -68,6 +74,17 @@ def site_data(repo: Path) -> dict:
         },
         **({"assistant": assistant_data(results["retest"])} if "retest" in results else {}),
     }
+
+
+def power_bi_totals(repo: Path, totals: dict) -> int:
+    """How many control totals the report's data check page compares: the cases in its DAX measure."""
+    dax = (repo / "docs" / "powerbi" / "measures.md").read_text(encoding="utf-8")
+    names = re.findall(r'"(\w+)", \[Check ', dax)
+    assert names and set(names) <= set(totals), "the data check measure names an unknown total"
+    return len(names)
+
+
+SCREENSHOTS = ("overview", "products-countries", "customer-risk", "data-check")
 
 
 EXAMPLES = ("h2-busiest", "h2-17850", "h2-email", "h2-attention")
@@ -219,14 +236,17 @@ def main():
     else:
         print("skipped public/data/customers.json: no built data in this checkout")
 
-    for name, text in out.items():
+    files = {name: text.encode() for name, text in out.items()}
+    for s in SCREENSHOTS:
+        files[f"public/power-bi/{s}.png"] = (repo / "docs/powerbi/screenshots" / f"{s}.png").read_bytes()
+    for name, content in files.items():
         path = ROOT / name
         if args.check:
-            if not path.exists() or path.read_text() != text:
+            if not path.exists() or path.read_bytes() != content:
                 stale.append(name)
         else:
             path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_text(text)
+            path.write_bytes(content)
             print("wrote", name)
     if stale:
         sys.exit("out of date: " + ", ".join(stale))

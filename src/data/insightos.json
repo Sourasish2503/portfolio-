@@ -16,6 +16,11 @@
     "count": 13,
     "revenue": 19645617.807
   },
+  "powerBi": {
+    "totalsChecked": 9,
+    "orders": 39516,
+    "highRisk": 3265
+  },
   "model": {
     "threshold": 0.6451,
     "mediumMin": 0.3226,
